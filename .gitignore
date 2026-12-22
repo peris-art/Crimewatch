@@ -1,0 +1,18 @@
+# Local database configuration
+db.php
+.env
+
+# Uploaded evidence and user files
+uploads/evidence/*
+!uploads/evidence/.gitkeep
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/

@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Services | CrimeWatch</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root {
+    --primary: #6941C6;
+    --primary-dark: #5232A3;
+    --secondary: #2563EB;
+    --dark: #101828;
+    --text: #475467;
+    --muted: #667085;
+    --light: #F8F9FC;
+    --white: #FFFFFF;
+    --lavender: #F3F0FF;
+    --red: #DC2626;
+    --green: #16A34A;
+    --border: #EAECF0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: white;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--dark);
+    line-height: 1.3;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.section-heading span {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--dark);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6941C6, #2563EB);
+    color: white;
+    font-size: 22px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.login-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+/* MY PROFILE HEADER LINK */
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.profile-link i {
+    font-size: 19px;
+}
+
+.profile-link:hover {
+    background: var(--lavender);
+    border-color: var(--primary);
+}
+
+.mobile-profile-link {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--dark);
+}
+
+/* HERO */
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(220,38,38,0.10), transparent 30%),
+        linear-gradient(135deg, #F8F6FF, #F1F6FF);
+    padding: 85px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 22px;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-text > p {
+    font-size: 16px;
+    max-width: 620px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    font-size: 12px;
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+.hero-visual {
+    min-height: 340px;
+    background: linear-gradient(135deg, #FEE2E2, #F3F0FF);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-circle {
+    width: 220px;
+    height: 220px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 45px rgba(220,38,38,0.12);
+}
+
+.hero-sos {
+    width: 145px;
+    height: 145px;
+    background: var(--red);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    font-weight: 800;
+    box-shadow: 0 0 0 14px rgba(220,38,38,0.12);
+}
+
+.hero-floating {
+    position: absolute;
+    background: white;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(16,24,40,0.08);
+}
+
+.hero-floating i {
+    color: var(--red);
+    margin-right: 7px;
+}
+
+.floating-one {
+    top: 35px;
+    right: 25px;
+}
+
+.floating-two {
+    bottom: 35px;
+    left: 25px;
+}
+
+/* EMERGENCY CONTACTS */
+
+.contacts-section {
+    background: white;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.contact-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(16,24,40,0.07);
+    border-color: #C4B5FD;
+}
+
+.contact-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    background: var(--lavender);
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.contact-card h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.contact-card p {
+    font-size: 13px;
+    min-height: 65px;
+    margin-bottom: 17px;
+}
+
+.contact-number {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.call-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    border-radius: 8px;
+    background: var(--lavender);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.call-button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.emergency-card {
+    border-top: 4px solid var(--red);
+}
+
+.emergency-card .contact-number {
+    color: var(--red);
+}
+
+.emergency-card .call-button {
+    background: #FEE2E2;
+    color: var(--red);
+}
+
+.emergency-card .call-button:hover {
+    background: var(--red);
+    color: white;
+}
+
+.contact-note {
+    margin-top: 28px;
+    padding: 17px 20px;
+    border-radius: 10px;
+    background: #F3F0FF;
+    color: var(--primary-dark);
+    font-size: 13px;
+}
+
+/* SOS */
+
+.sos-section {
+    background: #FFF5F5;
+}
+
+.sos-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.sos-text h2 {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.sos-text p {
+    margin-bottom: 17px;
+    font-size: 15px;
+}
+
+.sos-features {
+    list-style: none;
+    margin-top: 22px;
+}
+
+.sos-features li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.sos-features i {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.sos-box {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(220,38,38,0.07);
+}
+
+.sos-button {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 10px solid #FEE2E2;
+    color: white;
+    font-size: 42px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px rgba(220,38,38,0.2);
+    transition: 0.3s;
+}
+
+.sos-button:hover {
+    transform: scale(1.05);
+    background: #B91C1C;
+}
+
+.sos-box h3 {
+    margin: 25px 0 10px;
+    font-size: 21px;
+}
+
+.sos-box p {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.prototype-label {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* LOCATION */
+
+.location-section {
+    background: white;
+}
+
+.location-box {
+    background: linear-gradient(135deg, #F3F0FF, #EFF6FF);
+    border-radius: 20px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.location-box h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.location-box p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.location-visual {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.location-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(105,65,198,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    color: var(--primary);
+    position: relative;
+}
+
+.location-circle::before {
+    content: "";
+    position: absolute;
+    width: 135px;
+    height: 135px;
+    border: 2px dashed rgba(105,65,198,0.45);
+    border-radius: 50%;
+}
+
+.location-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.location-result {
+    display: none;
+    padding: 15px;
+    border-radius: 10px;
+    background: white;
+    margin-top: 18px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.location-result.show {
+    display: block;
+}
+
+.location-result button {
+    margin-top: 12px;
+}
+
+/* SAFETY GUIDANCE */
+
+.guidance-section {
+    background: var(--light);
+}
+
+.guidance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.guidance-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 27px;
+}
+
+.guidance-icon {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.guidance-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.guidance-card p {
+    font-size: 13px;
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 75px 0;
+}
+
+.cta-box {
+    background: linear-gradient(135deg, #6941C6, #2563EB);
+    border-radius: 22px;
+    padding: 55px 30px;
+    text-align: center;
+    color: white;
+}
+
+.cta-box h2 {
+    color: white;
+    font-size: 33px;
+    margin-bottom: 15px;
+}
+
+.cta-box p {
+    color: rgba(255,255,255,0.88);
+    max-width: 600px;
+    margin: 0 auto 25px;
+    font-size: 14px;
+}
+
+.cta-box .btn {
+    background: white;
+    color: var(--primary);
+}
+
+/* SOS MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(16,24,40,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 18px;
+    padding: 32px;
+    text-align: center;
+}
+
+.modal-icon {
+    width: 65px;
+    height: 65px;
+    background: #FEE2E2;
+    color: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin: 0 auto 18px;
+}
+
+.modal-content h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.modal-warning {
+    background: #FFF1F2;
+    color: #9F1239;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-call {
+    background: var(--red);
+    color: white;
+}
+
+.modal-close {
+    background: #F2F4F7;
+    color: var(--dark);
+}
+
+/* FOOTER */
+
+footer {
+    background: #101828;
+    color: #D0D5DD;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.footer-brand .logo {
+    color: white;
+    margin-bottom: 18px;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    max-width: 300px;
+}
+
+.footer-column h4 {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
+.footer-column a {
+    display: block;
+    color: #D0D5DD;
+    font-size: 13px;
+    margin-bottom: 11px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #A78BFA;
+}
+
+.footer-bottom {
+    border-top: 1px solid #344054;
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .profile-link {
+        padding: 10px;
+    }
+
+    .contact-grid,
+    .guidance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 5%;
+        gap: 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    .mobile-profile-link {
+        display: block;
+    }
+
+    .mobile-profile-link a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .mobile-profile-link i {
+        font-size: 19px;
+    }
+
+    .hero-content,
+    .sos-content,
+    .location-box {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-visual {
+        min-height: 290px;
+    }
+
+    .section-heading h2,
+    .sos-text h2 {
+        font-size: 29px;
+    }
+
+    .location-box {
+        padding: 30px;
+    }
+
+    .cta-box h2 {
+        font-size: 28px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-buttons,
+    .location-actions {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn,
+    .location-actions .btn {
+        width: 100%;
+    }
+
+    .contact-grid,
+    .guidance-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 24px;
+    }
+
+    .sos-box {
+        padding: 30px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container">
+
+        <nav>
+
+            <a href="index.php" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>Crime<span>Watch</span></div>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="index.php">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="how-it-works.html">How It Works</a>
+
+                <a href="emergency-services.html" class="active">
+                    Emergency Services
+                </a>
+
+                <a href="contact.html">Contact</a>
+
+                <div class="mobile-profile-link">
+                    <a href="profile.php">
+                        <i class="fa-solid fa-circle-user"></i>
+                        My Profile
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="login.php" class="login-link">
+                    Login
+                </a>
+
+                <a href="report-crime.php" class="btn btn-primary">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    Report Crime
+                </a>
+
+                <!-- MY PROFILE: FAR RIGHT OF HEADER -->
+
+                <a href="profile.php" class="profile-link">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+
+            </div>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-text">
+
+                <div class="breadcrumb">
+                    <a href="index.php">Home</a>
+                    <span>/</span>
+                    <span>Emergency Services</span>
+                </div>
+
+                <h1>
+                    Help When You
+                    <span>Need It Most.</span>
+                </h1>
+
+                <p>
+                    Access important emergency contacts, find guidance
+                    during urgent situations and learn how to seek
+                    assistance when you need it.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#emergency-contacts" class="btn btn-primary">
+                        <i class="fa-solid fa-phone"></i>
+                        View Emergency Contacts
+                    </a>
+
+                    <button class="btn btn-outline" id="heroSOS">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Emergency SOS
+                    </button>
+
+                </div>
+
+                <p class="hero-note">
+                    If you are in immediate danger, contact emergency
+                    services directly. Do not wait for an online report.
+                </p>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-circle">
+                    <div class="hero-sos">SOS</div>
+                </div>
+
+                <div class="hero-floating floating-one">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Emergency Assistance
+                </div>
+
+                <div class="hero-floating floating-two">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Location Support
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EMERGENCY CONTACTS -->
+
+<section class="section contacts-section" id="emergency-contacts">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span>Important Contacts</span>
+
+            <h2>Emergency Numbers in Kenya</h2>
+
+            <p>
+                These official emergency and support contacts can help
+                you reach the appropriate services.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card emergency-card reveal">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-truck-medical"></i>
+                </div>
+
+                <h3>National Emergency Services</h3>
+
+                <p>
+                    Contact emergency services for urgent police,
+                    fire, rescue or ambulance assistance.
+                </p>
+
+                <span class="contact-number">999 / 112</span>
+
+                <a href="tel:999" class="call-button">
+                    <i class="fa-solid fa-phone"></i>
+                    Call 999
+                </a>
+
+                <a href="tel:112" class="call-button" style="margin-top:9px;">
+                    <i class="fa-solid fa-phone"></i>
+                    Call 112
+                </a>
+
+            </div>
+
+            <div class="contact-card emergency-card reveal">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>National Police Service</h3>
+
+                <p>
+                    An additional police emergency hotline for
+                    reporting urgent security incidents.
+                </p>
+
+                <span class="contact-number">911</span>
+
+                <a href="tel:911" class="call-button">
+                    <i class="fa-solid fa-phone"></i>
+                    Call 911
+                </a>
+
+            </div>
+
+            <div class="contact-card reveal">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <h3>Directorate of Criminal Investigations</h3>
+
+                <p>
+                    Report crime-related information and provide
+                    credible intelligence to the DCI.
+                </p>
+
+                <span class="contact-number">0800 722 203</span>
+
+                <a href="tel:0800722203" class="call-button">
+                    <i class="fa-solid fa-phone"></i>
+                    Call DCI Hotline
+                </a>
+
+            </div>
+
+            <div class="contact-card reveal">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-child"></i>
+                </div>
+
+                <h3>National Child Helpline</h3>
+
+                <p>
+                    Report child abuse, neglect or exploitation
+                    and access child protection support.
+                </p>
+
+                <span class="contact-number">116</span>
+
+                <a href="tel:116" class="call-button">
+                    <i class="fa-solid fa-phone"></i>
+                    Call 116
+                </a>
+
+            </div>
+
+            <div class="contact-card reveal">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <h3>Gender-Based Violence Helpline</h3>
+
+                <p>
+                    Access support and referrals relating to
+                    gender-based violence.
+                </p>
+
+                <span class="contact-number">1195</span>
+
+                <a href="tel:1195" class="call-button">
+                    <i class="fa-solid fa-phone"></i>
+                    Call 1195
+                </a>
+
+            </div>
+
+            <div class="contact-card reveal">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-truck-medical"></i>
+                </div>
+
+                <h3>Medical and Fire Emergencies</h3>
+
+                <p>
+                    For urgent medical, fire and rescue situations,
+                    contact the national emergency response service.
+                </p>
+
+                <span class="contact-number">999 / 112</span>
+
+                <a href="tel:112" class="call-button">
+                    <i class="fa-solid fa-phone"></i>
+                    Call 112
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="contact-note">
+            <strong>Important:</strong>
+            Emergency calls should be made directly to the relevant
+            service. CrimeWatch does not currently dispatch police,
+            ambulance or fire response teams.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SOS SECTION -->
+
+<section class="section sos-section" id="sos">
+
+    <div class="container">
+
+        <div class="sos-content">
+
+            <div class="sos-text reveal">
+
+                <span style="color:var(--red);font-size:13px;font-weight:700;text-transform:uppercase;">
+                    Emergency Assistance
+                </span>
+
+                <h2>Emergency SOS</h2>
+
+                <p>
+                    The CrimeWatch SOS interface provides quick access
+                    to emergency contact options when you need assistance.
+                </p>
+
+                <p>
+                    Selecting SOS opens a list of emergency contacts.
+                    You can then choose whether to place a call.
+                </p>
+
+                <ul class="sos-features">
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Quick access to emergency contact options.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Optional GPS location assistance.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        User-controlled contact and location sharing.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Clear emergency instructions.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="sos-box reveal">
+
+                <button class="sos-button" id="sosButton">
+                    SOS
+                </button>
+
+                <h3>Need Emergency Assistance?</h3>
+
+                <p>
+                    Select SOS to view emergency calling options.
+                </p>
+
+                <span class="prototype-label">
+                    EMERGENCY CONTACT INTERFACE
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOCATION ASSISTANCE -->
+
+<section class="section location-section">
+
+    <div class="container">
+
+        <div class="location-box reveal">
+
+            <div>
+
+                <span style="color:var(--primary);font-size:13px;font-weight:700;text-transform:uppercase;">
+                    Location Assistance
+                </span>
+
+                <h2>Know Where You Are</h2>
+
+                <p>
+                    Your location can help you describe where assistance
+                    is needed. CrimeWatch can request GPS coordinates
+                    from your device when you choose to use this feature.
+                </p>
+
+                <p>
+                    Location permission is optional. Coordinates are
+                    displayed on this page and are not automatically
+                    sent to emergency services.
+                </p>
+
+                <div class="location-actions">
+
+                    <button class="btn btn-primary" id="getLocation">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Get My Location
+                    </button>
+
+                    <button class="btn btn-outline" id="clearLocation">
+                        <i class="fa-solid fa-xmark"></i>
+                        Clear Location
+                    </button>
+
+                </div>
+
+                <div class="location-result" id="locationResult">
+
+                    <strong>Your coordinates:</strong>
+
+                    <p id="coordinates"></p>
+
+                    <button class="btn btn-outline" id="copyLocation">
+                        <i class="fa-solid fa-copy"></i>
+                        Copy Coordinates
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="location-visual">
+
+                <div class="location-circle">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SAFETY GUIDANCE -->
+
+<section class="section guidance-section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span>Safety First</span>
+
+            <h2>What To Do During an Emergency</h2>
+
+            <p>
+                Your safety should always come first.
+                Consider these general safety guidelines.
+            </p>
+
+        </div>
+
+        <div class="guidance-grid">
+
+            <div class="guidance-card reveal">
+
+                <div class="guidance-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h3>During a Crime or Threat</h3>
+
+                <p>
+                    Move to a safer location if possible. Avoid
+                    confronting suspected offenders. Contact the
+                    police when it is safe to do so.
+                </p>
+
+            </div>
+
+            <div class="guidance-card reveal">
+
+                <div class="guidance-icon">
+                    <i class="fa-solid fa-fire-extinguisher"></i>
+                </div>
+
+                <h3>During a Fire</h3>
+
+                <p>
+                    Evacuate the affected area, avoid smoke and do
+                    not re-enter the building. Contact emergency
+                    services from a safe location.
+                </p>
+
+            </div>
+
+            <div class="guidance-card reveal">
+
+                <div class="guidance-icon">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+
+                <h3>During a Medical Emergency</h3>
+
+                <p>
+                    Seek medical assistance immediately. Contact
+                    emergency services and follow instructions from
+                    qualified medical personnel.
+                </p>
+
+            </div>
+
+            <div class="guidance-card reveal">
+
+                <div class="guidance-icon">
+                    <i class="fa-solid fa-car-burst"></i>
+                </div>
+
+                <h3>During a Road Accident</h3>
+
+                <p>
+                    Move away from traffic if safe. Avoid unnecessary
+                    movement of seriously injured people and contact
+                    emergency services.
+                </p>
+
+            </div>
+
+            <div class="guidance-card reveal">
+
+                <div class="guidance-icon">
+                    <i class="fa-solid fa-child"></i>
+                </div>
+
+                <h3>Child Safety</h3>
+
+                <p>
+                    If a child is in danger, seek immediate assistance
+                    and contact the National Child Helpline on 116.
+                </p>
+
+            </div>
+
+            <div class="guidance-card reveal">
+
+                <div class="guidance-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <h3>Share Your Location</h3>
+
+                <p>
+                    When requesting assistance, provide your location
+                    accurately, including nearby roads, buildings
+                    or landmarks.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box reveal">
+
+            <h2>Help Build Safer Communities</h2>
+
+            <p>
+                Report incidents, share useful information and
+                contribute to a safer environment through CrimeWatch.
+            </p>
+
+            <a href="report-crime.php" class="btn">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                Report a Crime
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SOS MODAL -->
+
+<div class="modal" id="sosModal">
+
+    <div class="modal-content">
+
+        <div class="modal-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h2>Emergency Assistance</h2>
+
+        <p>
+            If you are in immediate danger, contact emergency
+            services directly.
+        </p>
+
+        <div class="modal-warning">
+
+            <strong>Important:</strong>
+
+            CrimeWatch does not currently send SOS alerts to
+            emergency response teams. Select a contact below
+            to place a direct call.
+
+        </div>
+
+        <div class="modal-buttons">
+
+            <a href="tel:999" class="btn modal-call">
+                <i class="fa-solid fa-phone"></i>
+                Call Emergency Services (999)
+            </a>
+
+            <a href="tel:112" class="btn btn-outline">
+                <i class="fa-solid fa-phone"></i>
+                Call Emergency Services (112)
+            </a>
+
+            <a href="tel:911" class="btn btn-outline">
+                <i class="fa-solid fa-phone"></i>
+                Call Police Hotline (911)
+            </a>
+
+            <button class="btn modal-close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.php" class="logo">
+
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>Crime<span>Watch</span></div>
+
+                </a>
+
+                <p>
+                    A digital platform designed to make crime reporting
+                    more accessible, convenient and organized while
+                    supporting safer communities.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>Platform</h4>
+
+                <a href="index.php">Home</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="how-it-works.html">How It Works</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>Services</h4>
+
+                <a href="report-crime.php">Report a Crime</a>
+
+                <a href="emergency-services.html">Emergency Services</a>
+
+                <a href="profile.php">Track a Report</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>Account</h4>
+
+                <a href="login.php">Login</a>
+
+                <a href="register.php">Create Account</a>
+
+                <a href="profile.php">My Profile</a>
+
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CrimeWatch. All rights reserved.
+            </p>
+
+            <p>
+                Building safer communities through technology.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("show");
+
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+/* SOS MODAL */
+
+const sosModal = document.getElementById("sosModal");
+
+const sosButton = document.getElementById("sosButton");
+
+const heroSOS = document.getElementById("heroSOS");
+
+const closeModal = document.getElementById("closeModal");
+
+function openSOS() {
+    sosModal.classList.add("show");
+}
+
+function closeSOS() {
+    sosModal.classList.remove("show");
+}
+
+sosButton.addEventListener("click", openSOS);
+
+heroSOS.addEventListener("click", openSOS);
+
+closeModal.addEventListener("click", closeSOS);
+
+sosModal.addEventListener("click", function(event) {
+
+    if (event.target === sosModal) {
+        closeSOS();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeSOS();
+    }
+
+});
+
+
+/* GET GPS LOCATION */
+
+const getLocation = document.getElementById("getLocation");
+
+const clearLocation = document.getElementById("clearLocation");
+
+const locationResult = document.getElementById("locationResult");
+
+const coordinates = document.getElementById("coordinates");
+
+const copyLocation = document.getElementById("copyLocation");
+
+let currentCoordinates = "";
+
+function resetLocationButton() {
+
+    getLocation.innerHTML =
+        '<i class="fa-solid fa-location-dot"></i> Get My Location';
+
+    getLocation.disabled = false;
+
+}
+
+getLocation.addEventListener("click", function() {
+
+    if (!navigator.geolocation) {
+
+        alert("Your browser does not support GPS location.");
+
+        return;
+
+    }
+
+    getLocation.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Getting Location...';
+
+    getLocation.disabled = true;
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const lat = position.coords.latitude;
+
+            const lng = position.coords.longitude;
+
+            currentCoordinates =
+                "Latitude: " + lat.toFixed(6) +
+                ", Longitude: " + lng.toFixed(6);
+
+            coordinates.textContent = currentCoordinates;
+
+            locationResult.classList.add("show");
+
+            resetLocationButton();
+
+        },
+
+        function(error) {
+
+            let message = "Unable to retrieve your location.";
+
+            if (error.code === 1) {
+                message = "Location permission denied. Allow location access or use your device's location settings.";
+            }
+
+            if (error.code === 2) {
+                message = "Your location is currently unavailable.";
+            }
+
+            if (error.code === 3) {
+                message = "Location request timed out. Please try again.";
+            }
+
+            alert(message);
+
+            resetLocationButton();
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+
+    );
+
+});
+
+
+/* COPY LOCATION */
+
+copyLocation.addEventListener("click", async function() {
+
+    if (!currentCoordinates) {
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(currentCoordinates);
+
+        copyLocation.innerHTML =
+            '<i class="fa-solid fa-check"></i> Copied Successfully!';
+
+        setTimeout(() => {
+
+            copyLocation.innerHTML =
+                '<i class="fa-solid fa-copy"></i> Copy Coordinates';
+
+        }, 2000);
+
+    } catch (error) {
+
+        alert("Unable to copy automatically. Please select and copy the coordinates.");
+
+    }
+
+});
+
+
+/* CLEAR LOCATION */
+
+clearLocation.addEventListener("click", function() {
+
+    currentCoordinates = "";
+
+    coordinates.textContent = "";
+
+    locationResult.classList.remove("show");
+
+    resetLocationButton();
+
+    copyLocation.innerHTML =
+        '<i class="fa-solid fa-copy"></i> Copy Coordinates';
+
+});
+
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+</script>
+
+</body>
+</html>

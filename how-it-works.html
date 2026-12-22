@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How It Works | CrimeWatch</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        :root {
+            --primary: #6941C6;
+            --primary-dark: #5232A3;
+            --secondary: #2563EB;
+            --dark: #101828;
+            --text: #475467;
+            --muted: #667085;
+            --light: #F8F9FC;
+            --white: #FFFFFF;
+            --lavender: #F3F0FF;
+            --red: #DC2626;
+            --green: #16A34A;
+            --border: #EAECF0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 21px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            color: var(--dark);
+            background: var(--white);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .profile-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .profile-link i {
+            font-size: 19px;
+        }
+
+        .profile-link:hover {
+            background: var(--lavender);
+            border-color: var(--primary);
+        }
+
+        .mobile-profile-link {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 23px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            background: linear-gradient(135deg, #F3F0FF 0%, #F8F9FC 100%);
+            padding: 85px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--lavender);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            line-height: 1.2;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: auto;
+            font-size: 17px;
+            color: var(--muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* =========================
+           REPORTING STEPS
+        ========================= */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            padding: 35px 28px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--white);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(16, 24, 40, 0.07);
+            border-color: var(--primary);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #98A2B3;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--lavender);
+            color: var(--primary);
+            border-radius: 13px;
+            font-size: 25px;
+            margin-bottom: 24px;
+        }
+
+        .step-card h3 {
+            color: var(--dark);
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================
+           REPORTING OPTIONS
+        ========================= */
+
+        .reporting-section {
+            background: var(--light);
+        }
+
+        .reporting-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .reporting-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .reporting-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--lavender);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .reporting-card h3 {
+            color: var(--dark);
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .reporting-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin-bottom: 13px;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .feature-list i {
+            color: var(--green);
+            margin-top: 5px;
+        }
+
+        /* =========================
+           LOCATION SHARING
+        ========================= */
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .location-card {
+            padding: 30px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .location-card i {
+            font-size: 27px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .location-card h3 {
+            color: var(--dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .location-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .location-note {
+            margin-top: 30px;
+            padding: 22px;
+            background: var(--lavender);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .location-note i {
+            color: var(--primary);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .location-note p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* =========================
+           EMERGENCY ASSISTANCE
+        ========================= */
+
+        .emergency-section {
+            background: #FFF7F7;
+        }
+
+        .emergency-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .emergency-icon {
+            width: 70px;
+            height: 70px;
+            background: #FEE2E2;
+            color: var(--red);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 22px;
+        }
+
+        .emergency-text h2 {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 17px;
+        }
+
+        .emergency-text p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .emergency-warning {
+            background: var(--white);
+            border: 1px solid #FECACA;
+            border-left: 4px solid var(--red);
+            padding: 18px;
+            border-radius: 8px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .emergency-warning i {
+            color: var(--red);
+            font-size: 19px;
+            margin-top: 3px;
+        }
+
+        .emergency-warning p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .emergency-visual {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(16, 24, 40, 0.05);
+        }
+
+        .emergency-visual h3 {
+            color: var(--dark);
+            margin-bottom: 22px;
+            font-size: 19px;
+        }
+
+        .emergency-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .emergency-item:last-child {
+            border-bottom: none;
+        }
+
+        .emergency-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--lavender);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+        }
+
+        .emergency-item h4 {
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .emergency-item p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* =========================
+           TRACKING SECTION
+        ========================= */
+
+        .tracking-section {
+            background: var(--light);
+        }
+
+        .tracking-box {
+            max-width: 750px;
+            margin: auto;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .tracking-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tracking-header h3 {
+            color: var(--dark);
+            font-size: 19px;
+        }
+
+        .tracking-reference {
+            color: var(--primary);
+            background: var(--lavender);
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tracking-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .status-indicator {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #F59E0B;
+        }
+
+        .tracking-status h4 {
+            color: var(--dark);
+            font-size: 15px;
+        }
+
+        .tracking-status p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .tracking-progress {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 35px;
+        }
+
+        .tracking-progress::before {
+            content: "";
+            position: absolute;
+            height: 3px;
+            background: var(--border);
+            top: 13px;
+            left: 8%;
+            right: 8%;
+            z-index: 0;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 25%;
+        }
+
+        .progress-circle {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: var(--border);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 11px;
+        }
+
+        .progress-step.completed .progress-circle {
+            background: var(--green);
+        }
+
+        .progress-step.current .progress-circle {
+            background: var(--primary);
+        }
+
+        .progress-step p {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .tracking-disclaimer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 25px;
+        }
+
+        /* =========================
+           FAQ SECTION
+        ========================= */
+
+        .faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: var(--white);
+            border: none;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: 0.3s;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 22px 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* =========================
+           CALL TO ACTION
+        ========================= */
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 75px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: rgba(255,255,255,0.85);
+            font-size: 15px;
+        }
+
+        .cta-section .btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 13px 22px;
+        }
+
+        .cta-section .btn:hover {
+            background: var(--lavender);
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            background: #101828;
+            color: #D0D5DD;
+            padding: 65px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 18px;
+        }
+
+        .footer-brand p {
+            color: #98A2B3;
+            font-size: 13px;
+            max-width: 280px;
+        }
+
+        .footer-column h4 {
+            color: var(--white);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #98A2B3;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #344054;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom p {
+            color: #98A2B3;
+            font-size: 12px;
+        }
+
+        /* =========================
+           RESPONSIVE NAVIGATION
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-container {
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-buttons {
+                gap: 7px;
+            }
+
+            .btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .profile-link {
+                padding: 10px 11px;
+                font-size: 12px;
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .nav-container {
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 12px 20px rgba(16, 24, 40, 0.07);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links li a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 13px 5px;
+                font-size: 14px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links li:last-child a {
+                border-bottom: none;
+            }
+
+            .mobile-profile-link {
+                display: block;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .steps-grid,
+            .location-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .emergency-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* =========================
+           TABLET AND MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 91%;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 35px;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+
+            .steps-grid,
+            .reporting-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-card,
+            .reporting-card,
+            .location-card {
+                padding: 27px 23px;
+            }
+
+            .emergency-text h2 {
+                font-size: 27px;
+            }
+
+            .emergency-visual {
+                padding: 23px;
+            }
+
+            .tracking-box {
+                padding: 22px 16px;
+            }
+
+            .tracking-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .tracking-progress {
+                margin-top: 28px;
+            }
+
+            .progress-step p {
+                font-size: 9px;
+            }
+
+            .faq-question {
+                font-size: 13px;
+                padding: 17px;
+            }
+
+            .faq-answer {
+                padding: 0 17px 17px;
+            }
+
+            .cta-section h2 {
+                font-size: 27px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 20px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                justify-content: center;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 37px;
+                height: 37px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.php" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                CrimeWatch
+
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.php">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+
+                <li>
+                    <a href="how-it-works.html" class="active">How It Works</a>
+                </li>
+
+                <li>
+                    <a href="emergency-services.html">Emergency Services</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+
+                <li class="mobile-profile-link">
+                    <a href="profile.php">
+                        <i class="fa-solid fa-circle-user"></i>
+                        My Profile
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="nav-buttons">
+
+                <a href="login.php" class="btn btn-outline">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login
+                </a>
+
+                <a href="report-crime.php" class="btn btn-primary">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    Report Crime
+                </a>
+
+                <a href="profile.php" class="profile-link">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================= -->
+
+    <section class="hero">
+
+        <div class="container hero-content">
+
+            <div class="section-label">
+                <i class="fa-solid fa-circle-info"></i>
+                Understanding CrimeWatch
+            </div>
+
+            <h1>
+                Making Crime Reporting
+                <span>Simple and Accessible</span>
+            </h1>
+
+            <p>
+                CrimeWatch provides a straightforward way for citizens to report incidents,
+                share relevant information and follow the progress of their reports through
+                a centralised reporting platform.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="report-crime.php" class="btn btn-primary">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    Report a Crime
+                </a>
+
+                <a href="#reporting-steps" class="btn btn-outline">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    Learn How It Works
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         REPORTING STEPS
+    ========================= -->
+
+    <section class="section" id="reporting-steps">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    <i class="fa-solid fa-list-check"></i>
+                    Simple Reporting Process
+                </div>
+
+                <h2>How CrimeWatch Works</h2>
+
+                <p>
+                    Reporting an incident through CrimeWatch involves three simple steps.
+                    The platform guides you through the process from submission to tracking.
+                </p>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+
+                    <span class="step-number">STEP 01</span>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+
+                    <h3>Submit Your Report</h3>
+
+                    <p>
+                        Start by accessing the reporting section and providing information
+                        about the incident you wish to report. You can submit a report
+                        using the available reporting form.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <span class="step-number">STEP 02</span>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <h3>Provide Relevant Details</h3>
+
+                    <p>
+                        Include important information such as the incident category,
+                        description, location and any supporting evidence that may
+                        help explain what happened.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <span class="step-number">STEP 03</span>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>Receive and Track</h3>
+
+                    <p>
+                        After submitting your report, you can access your profile
+                        to review your submitted reports and monitor their recorded
+                        progress and status updates.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         REPORTING OPTIONS
+    ========================= -->
+
+    <section class="section reporting-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    <i class="fa-solid fa-user-shield"></i>
+                    Your Reporting Options
+                </div>
+
+                <h2>Choose How You Report</h2>
+
+                <p>
+                    CrimeWatch recognises that different situations require different
+                    approaches to reporting. Your information should be handled with care.
+                </p>
+
+            </div>
+
+
+            <div class="reporting-grid">
+
+                <div class="reporting-card">
+
+                    <div class="reporting-icon">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+
+                    <h3>Anonymous Reporting</h3>
+
+                    <p>
+                        Anonymous reporting allows citizens to provide information
+                        about incidents without identifying themselves in the report.
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Submit information without providing your identity.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Share details about incidents that require attention.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Protect your personal identity when reporting anonymously.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="reporting-card">
+
+                    <div class="reporting-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <h3>Identified Reporting</h3>
+
+                    <p>
+                        Identified reporting allows registered citizens to submit
+                        reports through their accounts and access their reporting history.
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Submit reports using your registered account.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Access your submitted reports through your profile.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Follow available report status updates.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         LOCATION SHARING
+    ========================= -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Incident Location
+                </div>
+
+                <h2>Providing Location Information</h2>
+
+                <p>
+                    Location information helps describe where an incident occurred
+                    and can provide useful context when reviewing a submitted report.
+                </p>
+
+            </div>
+
+
+            <div class="location-grid">
+
+                <div class="location-card">
+
+                    <i class="fa-solid fa-satellite-dish"></i>
+
+                    <h3>GPS Location</h3>
+
+                    <p>
+                        Where supported and permitted, your device can provide
+                        geographical coordinates to help identify the location
+                        associated with an incident.
+                    </p>
+
+                </div>
+
+
+                <div class="location-card">
+
+                    <i class="fa-solid fa-map-marked-alt"></i>
+
+                    <h3>Manual Location</h3>
+
+                    <p>
+                        You can provide location information manually by describing
+                        the area, neighbourhood, street or other identifiable
+                        landmarks near the incident.
+                    </p>
+
+                </div>
+
+
+                <div class="location-card">
+
+                    <i class="fa-solid fa-user-lock"></i>
+
+                    <h3>Location Control</h3>
+
+                    <p>
+                        Location sharing depends on the information you provide
+                        and the permissions granted to your device. You can
+                        choose to enter location details manually.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="location-note">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    <strong>Important:</strong> Location information should be as
+                    accurate as possible. If you cannot provide GPS coordinates,
+                    describe the incident location clearly using nearby landmarks
+                    or other identifiable details.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EMERGENCY ASSISTANCE
+    ========================= -->
+
+    <section class="section emergency-section">
+
+        <div class="container emergency-content">
+
+            <div class="emergency-text">
+
+                <div class="emergency-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h2>When Every Second Matters</h2>
+
+                <p>
+                    CrimeWatch provides information about emergency services
+                    to help citizens identify relevant assistance when dealing
+                    with urgent situations.
+                </p>
+
+                <p>
+                    If you are experiencing an immediate threat or emergency,
+                    contact the appropriate emergency service directly rather
+                    than relying solely on submitting a report through the platform.
+                </p>
+
+                <div class="emergency-warning">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <p>
+                        <strong>Important Notice:</strong> CrimeWatch is a reporting
+                        platform prototype and is not connected to live emergency
+                        dispatch systems. Submitting a report does not automatically
+                        dispatch police officers or emergency responders.
+                    </p>
+
+                </div>
+
+                <br>
+
+                <a href="emergency-services.html" class="btn btn-primary">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    View Emergency Services
+                </a>
+
+            </div>
+
+
+            <div class="emergency-visual">
+
+                <h3>Available Platform Features</h3>
+
+                <div class="emergency-item">
+
+                    <i class="fa-solid fa-file-circle-plus"></i>
+
+                    <div>
+                        <h4>Incident Reporting</h4>
+                        <p>Submit information about an incident.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="emergency-item">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+                        <h4>Location Information</h4>
+                        <p>Provide the location associated with a report.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="emergency-item">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <div>
+                        <h4>Report Notifications</h4>
+                        <p>View available updates relating to your reports.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="emergency-item">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+
+                    <div>
+                        <h4>Report Tracking</h4>
+                        <p>Review your reports and their recorded status.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         REPORT TRACKING
+    ========================= -->
+
+    <section class="section tracking-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Report Monitoring
+                </div>
+
+                <h2>Track Your Submitted Reports</h2>
+
+                <p>
+                    Registered citizens can access their profiles to view
+                    submitted reports and check the status information
+                    recorded by the platform.
+                </p>
+
+            </div>
+
+
+            <div class="tracking-box">
+
+                <div class="tracking-header">
+
+                    <h3>Example Report Tracking</h3>
+
+                    <span class="tracking-reference">
+                        CW-2026-000123
+                    </span>
+
+                </div>
+
+
+                <div class="tracking-status">
+
+                    <span class="status-indicator"></span>
+
+                    <div>
+                        <h4>Under Review</h4>
+                        <p>Illustrative report status</p>
+                    </div>
+
+                </div>
+
+
+                <div class="tracking-progress">
+
+                    <div class="progress-step completed">
+
+                        <div class="progress-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <p>Submitted</p>
+
+                    </div>
+
+
+                    <div class="progress-step completed">
+
+                        <div class="progress-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <p>Received</p>
+
+                    </div>
+
+
+                    <div class="progress-step current">
+
+                        <div class="progress-circle">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                        <p>Under Review</p>
+
+                    </div>
+
+
+                    <div class="progress-step">
+
+                        <div class="progress-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <p>Resolved</p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="tracking-disclaimer">
+                    This is an illustrative example of how report status information
+                    may appear. It is not an actual submitted report.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FAQ SECTION
+    ========================= -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    <i class="fa-solid fa-circle-question"></i>
+                    Frequently Asked Questions
+                </div>
+
+                <h2>Questions About CrimeWatch</h2>
+
+                <p>
+                    Find answers to common questions about reporting incidents
+                    and using the CrimeWatch platform.
+                </p>
+
+            </div>
+
+
+            <div class="faq-container">
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question">
+
+                        <span>How do I submit a crime report?</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        You can submit a report by visiting the Report Crime page,
+                        completing the reporting form and providing the relevant
+                        information about the incident. Follow the instructions
+                        provided on the form before submitting your report.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question">
+
+                        <span>Can I report an incident anonymously?</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Yes. CrimeWatch provides an anonymous reporting option
+                        that allows you to submit incident information without
+                        identifying yourself in the report. Review the reporting
+                        form and select the appropriate reporting option.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question">
+
+                        <span>Do I need an account to use CrimeWatch?</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Some reporting options may be available without a
+                        registered account. However, creating an account allows
+                        you to access your profile, view your submitted reports
+                        and follow available status updates.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question">
+
+                        <span>How can I check the status of my report?</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Registered citizens can log in and visit their My Profile
+                        page to view their submitted reports and the status
+                        information available for each report.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question">
+
+                        <span>Can I attach supporting evidence to my report?</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Where the reporting form provides the option, you can
+                        attach relevant supporting evidence to help explain
+                        the incident. Only submit material that is relevant
+                        to the report.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question">
+
+                        <span>Does submitting a report automatically send police officers?</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        No. CrimeWatch is a reporting platform prototype and
+                        is not connected to live emergency dispatch systems.
+                        If you are facing an immediate emergency, contact
+                        the appropriate emergency service directly.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CALL TO ACTION
+    ========================= -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <h2>Ready to Make a Report?</h2>
+
+            <p>
+                Your information can help bring attention to incidents and
+                support better awareness within the community. Use CrimeWatch
+                to submit relevant information through the reporting platform.
+            </p>
+
+            <a href="report-crime.php" class="btn">
+
+                <i class="fa-solid fa-file-circle-plus"></i>
+
+                Report an Incident
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-brand">
+
+                    <a href="index.php" class="logo">
+
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        CrimeWatch
+
+                    </a>
+
+                    <p>
+                        A digital crime reporting platform designed to make
+                        incident reporting more accessible and organised.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Platform</h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="index.php">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="about.html">About Us</a>
+                        </li>
+
+                        <li>
+                            <a href="how-it-works.html">How It Works</a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">Contact</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Services</h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="report-crime.php">Report a Crime</a>
+                        </li>
+
+                        <li>
+                            <a href="emergency-services.html">Emergency Services</a>
+                        </li>
+
+                        <li>
+                            <a href="how-it-works.html#reporting-steps">Reporting Guide</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Account</h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="login.php">Login</a>
+                        </li>
+
+                        <li>
+                            <a href="register.php">Register</a>
+                        </li>
+
+                        <li>
+                            <a href="profile.php">My Profile</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 CrimeWatch. All Rights Reserved.
+                </p>
+
+                <p>
+                    Designed to support accessible crime reporting.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            if (isOpen) {
+
+                menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+                menuToggle.setAttribute("aria-label", "Close navigation menu");
+
+            } else {
+
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+            }
+
+        });
+
+
+        // CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+            });
+
+        });
+
+
+        // FAQ ACCORDION
+
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(function (item) {
+
+            const question = item.querySelector(".faq-question");
+
+            question.addEventListener("click", function () {
+
+                const isActive = item.classList.contains("active");
+
+                faqItems.forEach(function (faq) {
+
+                    faq.classList.remove("active");
+
+                    const icon = faq.querySelector(".faq-question i");
+
+                    icon.classList.remove("fa-chevron-up");
+
+                    icon.classList.add("fa-chevron-down");
+
+                });
+
+
+                if (!isActive) {
+
+                    item.classList.add("active");
+
+                    const icon = item.querySelector(".faq-question i");
+
+                    icon.classList.remove("fa-chevron-down");
+
+                    icon.classList.add("fa-chevron-up");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

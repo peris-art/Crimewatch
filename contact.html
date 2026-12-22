@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | CrimeWatch</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6941C6;
+            --primary-dark: #5232A3;
+            --secondary: #2563EB;
+            --dark: #101828;
+            --text: #475467;
+            --light: #F8F9FC;
+            --white: #FFFFFF;
+            --lavender: #F3F0FF;
+            --red: #DC2626;
+            --green: #16A34A;
+            --border: #EAECF0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* ================= NAVIGATION ================= */
+
+        .navbar {
+            width: 100%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--lavender);
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .profile-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .profile-link i {
+            font-size: 19px;
+        }
+
+        .profile-link:hover {
+            background: var(--lavender);
+            border-color: var(--primary);
+        }
+
+        .mobile-profile-link {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            background: var(--light);
+            padding: 85px 0 75px;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--lavender);
+            color: var(--primary);
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            color: var(--dark);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: auto;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+
+        /* ================= CONTACT SECTION ================= */
+
+        .contact-section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            display: block;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 65px;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px 22px;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
+        }
+
+        .contact-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: var(--lavender);
+            color: var(--primary);
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* ================= CONTACT CONTENT ================= */
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .contact-information {
+            background: var(--lavender);
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .contact-information h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .contact-information > p {
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .information-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .information-item i {
+            color: var(--primary);
+            font-size: 19px;
+            margin-top: 4px;
+        }
+
+        .information-item h3 {
+            color: var(--dark);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .information-item p {
+            font-size: 13px;
+        }
+
+        .commitment-box {
+            margin-top: 30px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .commitment-box h3 {
+            color: var(--primary);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .commitment-box p {
+            font-size: 13px;
+        }
+
+
+        /* ================= CONTACT FORM ================= */
+
+        .contact-form-wrapper {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .contact-form-wrapper h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-intro {
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px 14px;
+            background: var(--white);
+            color: var(--dark);
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(105, 65, 198, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #98A2B3;
+        }
+
+        .consent-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .consent-group input {
+            margin-top: 5px;
+            accent-color: var(--primary);
+        }
+
+        .consent-group label {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .submit-button i {
+            margin-left: 8px;
+        }
+
+        .form-demo-note {
+            background: var(--light);
+            border: 1px solid var(--border);
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 18px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .form-demo-note i {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+
+
+        /* ================= FAQ ================= */
+
+        .faq-section {
+            padding: 85px 0;
+            background: var(--light);
+        }
+
+        .faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 22px;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 22px 20px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-answer a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+
+        /* ================= EMERGENCY NOTICE ================= */
+
+        .emergency-notice {
+            padding: 35px 0;
+        }
+
+        .emergency-box {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 14px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emergency-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--red);
+            color: var(--white);
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .emergency-text {
+            flex: 1;
+        }
+
+        .emergency-text h3 {
+            color: var(--red);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .emergency-text p {
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .emergency-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--red);
+            color: var(--white);
+            padding: 12px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .emergency-button:hover {
+            opacity: 0.9;
+        }
+
+
+        /* ================= SUCCESS MODAL ================= */
+
+        .success-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 24, 40, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            width: 100%;
+            max-width: 430px;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--lavender);
+            color: var(--primary);
+            font-size: 27px;
+        }
+
+        .success-content h2 {
+            color: var(--dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .success-content p {
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .modal-close {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: var(--dark);
+            padding: 60px 0 25px;
+            color: var(--white);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: #D0D5DD;
+            font-size: 13px;
+            max-width: 290px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #D0D5DD;
+            font-size: 13px;
+            margin-bottom: 11px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #344054;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #D0D5DD;
+            font-size: 12px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-content {
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-buttons {
+                gap: 7px;
+            }
+
+            .btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .profile-link {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .nav-content {
+                flex-wrap: wrap;
+                min-height: 75px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                min-height: 72px;
+            }
+
+            .nav-content {
+                position: relative;
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: -5.5%;
+                width: 111%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 5%;
+                gap: 23px;
+                display: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .mobile-profile-link {
+                display: block;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .contact-section {
+                padding: 60px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-information,
+            .contact-form-wrapper {
+                padding: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .emergency-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .emergency-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .success-content {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-content">
+
+            <a href="index.php" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                </div>
+
+                CrimeWatch
+
+            </a>
+
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks"
+                type="button"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.php">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+
+                <li>
+                    <a href="how-it-works.html">How It Works</a>
+                </li>
+
+                <li>
+                    <a href="emergency-services.html">Emergency Services</a>
+                </li>
+
+                <li>
+                    <a href="contact.html" class="active">Contact</a>
+                </li>
+
+                <li class="mobile-profile-link">
+                    <a href="profile.php">
+                        <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                        My Profile
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <div class="nav-buttons">
+
+                <a href="login.php" class="btn btn-outline">
+                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                    Login
+                </a>
+
+                <a href="report-crime.php" class="btn btn-primary">
+                    <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>
+                    Report Crime
+                </a>
+
+                <a href="profile.php" class="profile-link" aria-label="My Profile">
+
+                    <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+
+                    <span>My Profile</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <span class="hero-label">
+                CONTACT CRIMEWATCH
+            </span>
+
+            <h1>
+                We're Here to <span>Help.</span>
+            </h1>
+
+            <p>
+                Get in touch with CrimeWatch. Whether you need assistance
+                using the platform, have a question or would like to share
+                feedback, we are here to help.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT SECTION ================= -->
+
+    <section class="contact-section">
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <small>GET IN TOUCH</small>
+
+                <h2>Get in Touch With CrimeWatch</h2>
+
+                <p>
+                    Choose the area that best describes your enquiry so
+                    that you can find the appropriate information.
+                </p>
+
+            </div>
+
+
+
+            <!-- CONTACT CARDS -->
+
+            <div class="contact-grid">
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Email Support</h3>
+
+                    <p>
+                        For general questions and assistance relating to
+                        the CrimeWatch platform and its services.
+                    </p>
+
+                </div>
+
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Technical Support</h3>
+
+                    <p>
+                        For difficulties accessing your account, using
+                        the website or experiencing technical problems.
+                    </p>
+
+                </div>
+
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Feedback &amp; Suggestions</h3>
+
+                    <p>
+                        Share your suggestions and feedback to help
+                        improve the CrimeWatch platform.
+                    </p>
+
+                </div>
+
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Partnership Enquiries</h3>
+
+                    <p>
+                        For organisations and individuals interested
+                        in discussing potential collaboration.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CONTACT INFORMATION AND FORM -->
+
+            <div class="contact-content">
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="contact-information">
+
+                    <h2>Let's Connect</h2>
+
+                    <p>
+                        CrimeWatch aims to make crime reporting and
+                        access to safety information more accessible.
+                        Your questions and feedback help us improve
+                        the platform.
+                    </p>
+
+
+                    <div class="information-item">
+
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+
+                        <div>
+
+                            <h3>Platform Assistance</h3>
+
+                            <p>
+                                Get help understanding how to use
+                                CrimeWatch and its available features.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="information-item">
+
+                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+
+                        <div>
+
+                            <h3>Account Assistance</h3>
+
+                            <p>
+                                Find assistance with account access
+                                and issues affecting your profile.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="information-item">
+
+                        <i class="fa-solid fa-file-circle-check" aria-hidden="true"></i>
+
+                        <div>
+
+                            <h3>Report Assistance</h3>
+
+                            <p>
+                                Learn how to submit a report and
+                                follow its progress through your profile.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="commitment-box">
+
+                        <h3>Our Commitment</h3>
+
+                        <p>
+                            We are committed to making CrimeWatch
+                            accessible, straightforward and useful
+                            to members of the community.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTACT FORM -->
+
+                <div class="contact-form-wrapper">
+
+                    <h2>Send Us a Message</h2>
+
+                    <p class="form-intro">
+                        Complete the form below to describe your
+                        question, feedback or enquiry.
+                    </p>
+
+
+                    <form id="contactForm">
+
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label for="fullName">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email address"
+                                    required
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Enquiry Category
+                            </label>
+
+                            <select id="category" name="category" required>
+
+                                <option value="">
+                                    Select an enquiry category
+                                </option>
+
+                                <option value="general">
+                                    General Enquiry
+                                </option>
+
+                                <option value="technical">
+                                    Technical Support
+                                </option>
+
+                                <option value="account">
+                                    Account Assistance
+                                </option>
+
+                                <option value="feedback">
+                                    Feedback and Suggestions
+                                </option>
+
+                                <option value="partnership">
+                                    Partnership Enquiry
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="subject">
+                                Subject
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="Enter the subject of your message"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Your Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                maxlength="2000"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+
+                        <div class="consent-group">
+
+                            <input
+                                type="checkbox"
+                                id="consent"
+                                name="consent"
+                                required
+                            >
+
+                            <label for="consent">
+
+                                I confirm that the information provided
+                                is accurate and understand that this
+                                contact form is currently a demonstration.
+
+                            </label>
+
+                        </div>
+
+
+
+                        <button type="submit" class="submit-button">
+
+                            Send Message
+
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+
+                        </button>
+
+
+                    </form>
+
+
+                    <div class="form-demo-note">
+
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+
+                        This contact form is currently a demonstration.
+                        Messages are not yet transmitted or stored.
+                        A backend contact-processing system still needs
+                        to be implemented.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FAQ SECTION ================= -->
+
+    <section class="faq-section">
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <small>FREQUENTLY ASKED QUESTIONS</small>
+
+                <h2>How Can We Help You?</h2>
+
+                <p>
+                    Find answers to common questions about using
+                    CrimeWatch and accessing its services.
+                </p>
+
+            </div>
+
+
+
+            <div class="faq-container">
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question" type="button">
+
+                        <span>
+                            How do I submit a crime report?
+                        </span>
+
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        <p>
+                            You can submit a crime report by selecting
+                            the Report Crime option on the website.
+                            You will be guided through the reporting
+                            process, where you can provide incident
+                            details and choose whether to report
+                            anonymously or with your information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question" type="button">
+
+                        <span>
+                            Can I submit a report anonymously?
+                        </span>
+
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Yes. CrimeWatch provides an anonymous
+                            reporting option. You can select this
+                            option when submitting your report.
+                            Your personal contact details will not
+                            be included as identified reporter details
+                            in the submitted report.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question" type="button">
+
+                        <span>
+                            How can I track a submitted report?
+                        </span>
+
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Registered citizens can log in and visit
+                            their profile to view submitted reports
+                            and available status updates.
+                        </p>
+
+                        <p>
+                            Each submitted report is assigned a
+                            reference number that can help identify
+                            the report when making an enquiry.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question" type="button">
+
+                        <span>
+                            What should I do if I cannot access my account?
+                        </span>
+
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        <p>
+                            First, confirm that you are using the
+                            correct email address and password.
+                            If you continue experiencing difficulties,
+                            use the contact form to describe the
+                            account access problem.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question" type="button">
+
+                        <span>
+                            Does CrimeWatch dispatch emergency services?
+                        </span>
+
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        <p>
+                            No. CrimeWatch currently provides a
+                            platform for submitting crime reports
+                            and accessing emergency service information.
+                            It does not directly dispatch police,
+                            ambulance or fire and rescue services.
+                        </p>
+
+                        <p>
+                            If you are facing an immediate emergency,
+                            contact the appropriate emergency service
+                            directly. You can also visit our
+                            <a href="emergency-services.html">
+                                Emergency Services
+                            </a>
+                            page for more information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question" type="button">
+
+                        <span>
+                            Can I report a technical problem with the website?
+                        </span>
+
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Yes. Select Technical Support in the
+                            contact form and describe the problem
+                            you are experiencing. Include relevant
+                            details about the page or feature
+                            where the issue occurs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= EMERGENCY NOTICE ================= -->
+
+    <section class="emergency-notice">
+
+        <div class="container">
+
+            <div class="emergency-box">
+
+
+                <div class="emergency-icon">
+
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+
+                </div>
+
+
+                <div class="emergency-text">
+
+                    <h3>Need Immediate Emergency Assistance?</h3>
+
+                    <p>
+                        If you are in immediate danger, contact the
+                        appropriate emergency service directly.
+                        CrimeWatch does not currently provide
+                        emergency dispatch services.
+                    </p>
+
+                </div>
+
+
+                <a href="emergency-services.html" class="emergency-button">
+
+                    Emergency Services
+
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="container">
+
+
+            <div class="footer-content">
+
+
+                <div class="footer-brand">
+
+                    <h2>CrimeWatch</h2>
+
+                    <p>
+                        Connecting citizens with accessible crime
+                        reporting and emergency assistance for
+                        safer communities.
+                    </p>
+
+                </div>
+
+
+
+                <div class="footer-column">
+
+                    <h3>Platform</h3>
+
+                    <a href="index.php">Home</a>
+
+                    <a href="about.html">About Us</a>
+
+                    <a href="how-it-works.html">How It Works</a>
+
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+
+
+                <div class="footer-column">
+
+                    <h3>Services</h3>
+
+                    <a href="report-crime.php">Report Crime</a>
+
+                    <a href="emergency-services.html">Emergency Services</a>
+
+                </div>
+
+
+
+                <div class="footer-column">
+
+                    <h3>Account</h3>
+
+                    <a href="profile.php">My Profile</a>
+
+                    <a href="login.php">Login</a>
+
+                    <a href="register.php">Create Account</a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 CrimeWatch. All Rights Reserved.
+                </p>
+
+                <p>
+                    Designed for safer communities.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ================= SUCCESS MODAL ================= -->
+
+    <div class="success-modal" id="successModal">
+
+        <div class="success-content">
+
+
+            <div class="success-icon">
+
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+
+            </div>
+
+
+            <h2>Form Demonstration Complete</h2>
+
+            <p>
+                Your form has passed the demonstration checks.
+                However, this message has not been sent or stored
+                because the contact form backend has not yet
+                been implemented.
+            </p>
+
+
+            <button class="modal-close" id="closeModal" type="button">
+
+                Close
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        /* MOBILE NAVIGATION */
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+
+
+        /* CLOSE MOBILE MENU WHEN A LINK IS SELECTED */
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.innerHTML =
+                    '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            });
+
+        });
+
+
+
+        /* FAQ ACCORDION */
+
+        const faqItems = document.querySelectorAll(".faq-item");
+
+
+        faqItems.forEach(item => {
+
+            const question = item.querySelector(".faq-question");
+
+            question.addEventListener("click", function () {
+
+                const isActive = item.classList.contains("active");
+
+
+                faqItems.forEach(otherItem => {
+
+                    otherItem.classList.remove("active");
+
+                });
+
+
+                if (!isActive) {
+
+                    item.classList.add("active");
+
+                }
+
+            });
+
+        });
+
+
+
+        /* CONTACT FORM DEMONSTRATION */
+
+        const contactForm = document.getElementById("contactForm");
+
+        const successModal = document.getElementById("successModal");
+
+        const closeModal = document.getElementById("closeModal");
+
+
+        contactForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            if (!contactForm.checkValidity()) {
+
+                contactForm.reportValidity();
+
+                return;
+
+            }
+
+
+            successModal.classList.add("active");
+
+            contactForm.reset();
+
+        });
+
+
+
+        /* CLOSE SUCCESS MODAL */
+
+        closeModal.addEventListener("click", function () {
+
+            successModal.classList.remove("active");
+
+        });
+
+
+
+        /* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+        successModal.addEventListener("click", function (event) {
+
+            if (event.target === successModal) {
+
+                successModal.classList.remove("active");
+
+            }
+
+        });
+
+
+
+        /* CLOSE MODAL WITH ESCAPE KEY */
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                successModal.classList.remove("active");
+
+            }
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

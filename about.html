@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | CrimeWatch</title>
+
+    <meta name="description"
+        content="Discover CrimeWatch, a citizen-focused platform designed to make crime reporting and emergency assistance more accessible.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* GENERAL RESET */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6941C6;
+            --primary-dark: #5232A3;
+            --secondary: #2563EB;
+            --dark: #101828;
+            --text: #475467;
+            --light: #F8F9FC;
+            --white: #FFFFFF;
+            --lavender: #F3F0FF;
+            --red: #DC2626;
+            --green: #16A34A;
+            --border: #EAECF0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            width: 100%;
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 21px;
+        }
+
+        .logo-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--dark);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(105,65,198,0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* PROFILE BUTTON */
+
+        .profile-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .profile-link i {
+            font-size: 19px;
+        }
+
+        .profile-link:hover {
+            background: var(--lavender);
+            border-color: var(--primary);
+        }
+
+        .mobile-profile-link {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 23px;
+            background: none;
+            border: none;
+            color: var(--dark);
+        }
+
+        /* PAGE HERO */
+
+        .page-hero {
+            padding: 95px 0;
+            text-align: center;
+            background:
+                radial-gradient(circle at 80% 20%, #EAE4FF 0%, transparent 35%),
+                linear-gradient(180deg, #FAF9FF, #FFFFFF);
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-label {
+            display: inline-block;
+            background: var(--lavender);
+            color: var(--primary);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .page-hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(38px, 5vw, 58px);
+            letter-spacing: -2px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .page-hero h1 span {
+            color: var(--primary);
+        }
+
+        .page-hero p {
+            max-width: 690px;
+            margin: auto;
+            color: var(--text);
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        /* INTRODUCTION */
+
+        .introduction {
+            padding: 90px 0;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .intro-visual {
+            min-height: 390px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #6941C6, #2563EB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-visual::before,
+        .intro-visual::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+        }
+
+        .intro-visual::before {
+            top: -100px;
+            right: -70px;
+        }
+
+        .intro-visual::after {
+            bottom: -130px;
+            left: -80px;
+        }
+
+        .intro-visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-visual-icon {
+            font-size: 85px;
+            margin-bottom: 20px;
+        }
+
+        .intro-visual h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .intro-visual p {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .intro-text small {
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            font-size: 12px;
+        }
+
+        .intro-text h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 35px;
+            line-height: 1.3;
+            letter-spacing: -1px;
+            margin: 17px 0;
+        }
+
+        .intro-text p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        /* MISSION AND VISION */
+
+        .mission-vision {
+            padding: 85px 0;
+            background: var(--light);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 33px;
+            margin: 12px 0;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .mv-card {
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        .mv-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            background: var(--lavender);
+            color: var(--primary);
+            margin-bottom: 22px;
+        }
+
+        .mv-card h3 {
+            font-size: 21px;
+            margin-bottom: 14px;
+        }
+
+        .mv-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* CORE VALUES */
+
+        .values {
+            padding: 90px 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .value-card {
+            padding: 28px 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            border-color: #D6C7FA;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+        }
+
+        .value-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 17px;
+        }
+
+        .value-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-size: 12px;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 90px 0;
+            background: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            padding: 28px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--lavender);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* COMMITMENT */
+
+        .commitment {
+            padding: 90px 0;
+        }
+
+        .commitment-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .commitment-text h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 33px;
+            margin: 15px 0;
+            line-height: 1.3;
+        }
+
+        .commitment-text p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .commitment-list {
+            list-style: none;
+        }
+
+        .commitment-list li {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .commitment-list span {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: var(--lavender);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .commitment-list h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .commitment-list p {
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(120deg, #6941C6, #2563EB);
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 27px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 60px 0 25px;
+            background: var(--dark);
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 45px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: #98A2B3;
+            line-height: 1.8;
+            margin-top: 17px;
+            max-width: 280px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            font-size: 12px;
+            color: #98A2B3;
+            margin: 13px 0;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            border-top: 1px solid #344054;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #98A2B3;
+            font-size: 11px;
+        }
+
+        /* REVEAL ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .nav-buttons .btn,
+            .profile-link {
+                padding: 10px 11px;
+                font-size: 12px;
+            }
+
+        }
+
+        @media(max-width: 900px) {
+
+            .intro-grid,
+            .commitment-content {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-content {
+                position: relative;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: -5.5%;
+                width: 111%;
+                background: white;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 5%;
+                gap: 23px;
+                display: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .mobile-profile-link {
+                display: block;
+            }
+
+            .page-hero {
+                padding: 70px 0;
+            }
+
+            .page-hero h1 {
+                font-size: 39px;
+            }
+
+            .intro-text h2,
+            .commitment-text h2 {
+                font-size: 29px;
+            }
+
+            .mv-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .cta h2 {
+                font-size: 27px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+        @media(max-width: 420px) {
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .page-hero h1 {
+                font-size: 33px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="container nav-content">
+
+            <a href="index.php" class="logo" aria-label="CrimeWatch homepage">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="logo-text">
+                    Crime<span>Watch</span>
+                </div>
+
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="index.php">Home</a></li>
+
+                <li><a href="about.html" class="active">About</a></li>
+
+                <li><a href="how-it-works.html">How It Works</a></li>
+
+                <li><a href="emergency-services.html">Emergency Services</a></li>
+
+                <li><a href="contact.html">Contact</a></li>
+
+                <!-- PROFILE LINK FOR MOBILE NAVIGATION -->
+                <li class="mobile-profile-link">
+                    <a href="profile.php">
+                        <i class="fa-solid fa-circle-user"></i>
+                        My Profile
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- RIGHT SIDE NAVIGATION -->
+
+            <div class="nav-buttons">
+
+                <a href="login.php" class="btn btn-outline">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login
+                </a>
+
+                <a href="report-crime.php" class="btn btn-primary">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    Report Crime
+                </a>
+
+                <!-- PROFILE ICON AND NAME AT THE RIGHT CORNER -->
+
+                <a href="profile.php" class="profile-link" aria-label="My Profile">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+
+            </div>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu" aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- PAGE HERO -->
+
+    <section class="page-hero">
+
+        <div class="container">
+
+            <div class="breadcrumb">
+                <a href="index.php">Home</a> / About Us
+            </div>
+
+            <div class="page-label">
+                GET TO KNOW US
+            </div>
+
+            <h1>
+                About <span>CrimeWatch</span>
+            </h1>
+
+            <p>
+                Making crime reporting more accessible, strengthening
+                community awareness and connecting citizens with
+                emergency assistance through technology.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="introduction">
+
+        <div class="container intro-grid">
+
+            <div class="intro-visual reveal">
+
+                <div class="intro-visual-content">
+
+                    <div class="intro-visual-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h2>Technology for Safer Communities</h2>
+
+                    <p>
+                        Giving citizens a more accessible way to
+                        report incidents and seek assistance.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="intro-text reveal">
+
+                <small>WHO WE ARE</small>
+
+                <h2>
+                    Bringing citizens and emergency assistance closer.
+                </h2>
+
+                <p>
+                    CrimeWatch is a citizen-focused digital platform
+                    designed to make crime reporting and access to
+                    emergency assistance more convenient.
+                </p>
+
+                <p>
+                    We recognize that reporting an incident can
+                    sometimes be difficult. Visiting a police station
+                    may not always be practical, especially when
+                    someone needs immediate assistance.
+                </p>
+
+                <p>
+                    Through digital reporting, location-based
+                    functionality and accessible emergency
+                    information, CrimeWatch aims to provide a
+                    more convenient way for citizens to communicate
+                    incidents and seek assistance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MISSION AND VISION -->
+
+    <section class="mission-vision">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <small>OUR PURPOSE</small>
+
+                <h2>Our Mission & Vision</h2>
+
+                <p>
+                    Guided by a commitment to accessibility,
+                    awareness and community safety.
+                </p>
+
+            </div>
+
+            <div class="mv-grid">
+
+                <div class="mv-card reveal">
+
+                    <div class="mv-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To make crime reporting and access to
+                        emergency assistance more accessible
+                        through technology, while encouraging
+                        citizen participation and responsible
+                        communication of incidents.
+                    </p>
+
+                </div>
+
+                <div class="mv-card reveal">
+
+                    <div class="mv-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To contribute towards safer and more
+                        informed communities by creating a
+                        digital platform that connects citizens
+                        with accessible reporting and emergency
+                        support services.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CORE VALUES -->
+
+    <section class="values">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <small>WHAT GUIDES US</small>
+
+                <h2>Our Core Values</h2>
+
+                <p>
+                    The principles behind the CrimeWatch platform.
+                </p>
+
+            </div>
+
+            <div class="values-grid">
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <h3>Privacy</h3>
+
+                    <p>
+                        Respecting personal information and
+                        prioritizing responsible data handling.
+                    </p>
+
+                </div>
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-universal-access"></i>
+                    </div>
+
+                    <h3>Accessibility</h3>
+
+                    <p>
+                        Making reporting and emergency
+                        information easier to access.
+                    </p>
+
+                </div>
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+
+                    <h3>Responsibility</h3>
+
+                    <p>
+                        Encouraging accurate reporting and
+                        responsible use of the platform.
+                    </p>
+
+                </div>
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+
+                    <h3>Community</h3>
+
+                    <p>
+                        Encouraging citizens to participate
+                        in building safer communities.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WHAT WE OFFER -->
+
+    <section class="features">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <small>OUR PLATFORM</small>
+
+                <h2>What CrimeWatch Offers</h2>
+
+                <p>
+                    A collection of digital tools designed around
+                    citizen reporting and emergency assistance.
+                </p>
+
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                    </div>
+
+                    <h3>Crime Reporting</h3>
+
+                    <p>
+                        Submit incident reports with the option
+                        of anonymous or identified reporting.
+                    </p>
+
+                </div>
+
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <h3>Location Services</h3>
+
+                    <p>
+                        Use location-based functionality to
+                        identify and share incident locations.
+                    </p>
+
+                </div>
+
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+
+                    <h3>Emergency Assistance</h3>
+
+                    <p>
+                        Access emergency information and
+                        assistance options when needed.
+                    </p>
+
+                </div>
+
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+
+                    <h3>Report Tracking</h3>
+
+                    <p>
+                        Use unique reference numbers and your
+                        profile to check the progress of submitted reports.
+                    </p>
+
+                </div>
+
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </div>
+
+                    <h3>Evidence Support</h3>
+
+                    <p>
+                        The platform is designed to support relevant
+                        evidence accompanying incident reports.
+                        Evidence uploads are not yet available.
+                    </p>
+
+                </div>
+
+                <div class="feature-card reveal">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <h3>Digital Assistance</h3>
+
+                    <p>
+                        Access platform guidance and helpful
+                        information through future digital
+                        assistance features.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OUR COMMITMENT -->
+
+    <section class="commitment">
+
+        <div class="container commitment-content">
+
+            <div class="commitment-text reveal">
+
+                <small style="color:#6941C6;font-weight:800;letter-spacing:1px;">
+                    OUR COMMITMENT
+                </small>
+
+                <h2>
+                    Building trust through responsible technology.
+                </h2>
+
+                <p>
+                    A platform dealing with crime reports and
+                    emergency information must prioritize
+                    responsible handling of information.
+
+                    We aim to make CrimeWatch accessible while
+                    recognizing the importance of privacy,
+                    security and transparency.
+                </p>
+
+            </div>
+
+            <ul class="commitment-list reveal">
+
+                <li>
+
+                    <span>
+                        <i class="fa-solid fa-user-shield"></i>
+                    </span>
+
+                    <div>
+
+                        <h4>Privacy Awareness</h4>
+
+                        <p>
+                            Protecting personal information and
+                            respecting user privacy.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li>
+
+                    <span>
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </span>
+
+                    <div>
+
+                        <h4>Responsible Reporting</h4>
+
+                        <p>
+                            Encouraging accurate and responsible
+                            use of crime reporting services.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li>
+
+                    <span>
+                        <i class="fa-solid fa-laptop"></i>
+                    </span>
+
+                    <div>
+
+                        <h4>Accessible Technology</h4>
+
+                        <p>
+                            Designing an interface that is
+                            straightforward and usable across
+                            different devices.
+                        </p>
+
+                    </div>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <div class="container reveal">
+
+            <h2>
+                Be Part of a Safer Community.
+            </h2>
+
+            <p>
+                Explore the platform and discover how CrimeWatch
+                can make reporting more accessible.
+            </p>
+
+            <a href="report-crime.php" class="btn">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                Report an Incident
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <a href="index.php" class="logo">
+
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div class="logo-text">
+                            Crime<span style="color:#A78BFA;">Watch</span>
+                        </div>
+
+                    </a>
+
+                    <p>
+                        Connecting citizens with accessible
+                        crime reporting and emergency assistance
+                        for safer communities.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Platform</h4>
+
+                    <a href="index.php">Home</a>
+
+                    <a href="about.html">About Us</a>
+
+                    <a href="how-it-works.html">How It Works</a>
+
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Services</h4>
+
+                    <a href="report-crime.php">Report Crime</a>
+
+                    <a href="emergency-services.html">Emergency Services</a>
+
+                    <a href="profile.php">My Reports & Tracking</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Account</h4>
+
+                    <a href="login.php">Login</a>
+
+                    <a href="register.php">Create Account</a>
+
+                    <a href="profile.php">My Profile</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 CrimeWatch. All Rights Reserved.
+                </p>
+
+                <p>
+                    Designed for safer communities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+        // CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+            });
+
+        });
+
+        // SCROLL REVEAL ANIMATION
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+
+            threshold: 0.12
+
+        });
+
+        revealElements.forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
